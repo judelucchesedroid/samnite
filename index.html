@@ -110,11 +110,11 @@ h1{
   transition:transform .18s,box-shadow .18s,background-color .18s;
 }
 .finder{width:1.23em}
-.arrow{width:1.02em;justify-self:end;transition:transform .2s}
-.download:is(:hover,:focus-visible){transform:translateY(-2px);box-shadow:0 3px 0 currentColor;background:#ffffff38}
-.download:is(:hover,:focus-visible) .arrow{transform:translateY(2px)}
-.download:active{transform:translateY(1px);box-shadow:none}
-
+button.download{
+  background:transparent;color:inherit;opacity:.68;cursor:default;
+  grid-template-columns:auto auto;justify-content:center;
+  font-size:clamp(15px,min(2.2svh,4.1vw),22px);padding:0 3px;column-gap:.4em;
+}
 @media(max-width:620px){
   .opening{--box:clamp(132px,min(22svh,44vw),182px)}
   .mast{--size:clamp(60px,9.3svh,81px)}
@@ -134,7 +134,7 @@ h1{
   h1{font-size:10svh;margin:3svh 0}
 }
 @media(prefers-reduced-motion:reduce){
-  .download,.arrow,.social img{transition:none}
+  .social img{transition:none}
 }
 /* Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
 
@@ -345,19 +345,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <path stroke-width="2.8" d="M5 32Q9 19 17 4M17 39C24 31 35 25 45 18M25 53Q45 49 60 50"/>
         <path stroke-width="1.2" d="M5 34Q9 21 15 11M21 37Q30 28 49 17M28 52Q42 51 56 51"/>
       </svg>
-      <a class="download" download="On-Island-0.2.2.dmg" href="https://github.com/judelucchesedroid/samnite/releases/download/v0.2.2/On-Island-0.2.2.dmg"
-        aria-label="Download On Island for macOS, Apple silicon" title="On Island 0.2.2 · Apple silicon · macOS 14+">
+      <button type="button" class="download" disabled aria-label="macOS download updating">
         <svg class="finder" viewBox="0 0 28 28" fill="none" aria-hidden="true">
           <path fill="currentColor" d="M2 2h24v24H2z"/>
           <path fill="var(--surface)" fill-opacity=".19" d="M17.3 2C15 6 13.9 10.5 13.5 14.8h4.6c-.4 4.1-.2 8.2.9 11.2h7V2z"/>
           <path stroke="var(--surface)" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round" d="M17.4 1.4c-2.3 4.4-3.5 8.8-3.9 13.4h4.6c-.4 4.1-.2 8.5 1 11.9M6.3 18.2c4.3 4.2 11.7 4.4 15.9-.2"/>
           <path stroke="var(--surface)" stroke-width="1.95" stroke-linecap="round" d="M8 7.8v3.3m12.5-3.3v3.3"/>
         </svg>
-        <span>macOS</span>
-        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 3v12.5m-5-5 5 5 5-5M4 16.5V20h16v-3.5"/>
-        </svg>
-      </a>
+        <span>Updating…</span>
+      </button>
     </div>
   </main>
 </body>
