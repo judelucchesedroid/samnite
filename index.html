@@ -101,6 +101,8 @@ button{color:inherit;font:inherit;border:0;background:none;padding:0;cursor:poin
   text-align:center;
   padding-top:max(96px,calc(46.5svh - var(--box) / 2));
 }
+#approach.no-fork .opening{position:relative;top:auto;height:100dvh}
+#approach.no-fork::after{display:none}
 .mast{
   --size:clamp(66px,9.4svh,90px);
   display:grid;grid-template-columns:44px var(--size) 44px;
@@ -2106,18 +2108,23 @@ function makeSongCredits(quiet, showEssay) {
   quiet.addEventListener('change',measure);
   document.addEventListener('focusin',requestPaint);
   // A direct essay link opens the very same sheet as the handwritten fork.
-  function openEssay(){
+  function openEssay(scrollToTitle=true){
     handoff={at:performance.now()-1000,prompt:0,marks:0,eraseTime:0};
     setStory('island');
     choiceOffset=1;
     story.hidden=false;
     measure();
-    find('#island').scrollIntoView({block:'start',behavior:'instant'});
+    if (scrollToTitle) find('#island').scrollIntoView({block:'start',behavior:'instant'});
   }
   function updateEntrance() {
-    approach.hidden=mobile.matches;
-    if (mobile.matches && story.hidden) openEssay();
-    else measure();
+    approach.classList.toggle('no-fork',mobile.matches);
+    fork.hidden=mobile.matches;
+    if (mobile.matches) {
+      essayCue.style.removeProperty('opacity');
+      essayCue.style.removeProperty('visibility');
+      if (story.hidden) return openEssay(false);
+    }
+    measure();
   }
   mobile.addEventListener('change',updateEntrance);
   document.fonts.ready.then(measure);
