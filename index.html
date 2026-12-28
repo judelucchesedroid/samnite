@@ -2090,10 +2090,13 @@ function makeSongCredits(quiet, showEssay) {
       fig.style.opacity=quietMode||bottom?1:part(r.top/height,.965,.745);
     }
   }
+  const mobile = matchMedia('(max-width:620px), (pointer:coarse) and (max-height:520px) and (max-width:960px)');
   function render(now) {
     pending=false;
-    if (choice && scrollY<=1) reset();
-    gate(now);
+    if (!mobile.matches) {
+      if (choice && scrollY<=1) reset();
+      gate(now);
+    }
     if(!story.hidden) writeStory(now);
     notes.update(height);
   }
@@ -2111,8 +2114,14 @@ function makeSongCredits(quiet, showEssay) {
     measure();
     find('#island').scrollIntoView({block:'start',behavior:'instant'});
   }
+  function updateEntrance() {
+    approach.hidden=mobile.matches;
+    if (mobile.matches && story.hidden) openEssay();
+    else measure();
+  }
+  mobile.addEventListener('change',updateEntrance);
   document.fonts.ready.then(measure);
-  measure();
+  updateEntrance();
   makeSongCredits(quiet,openEssay);
 })();
 
