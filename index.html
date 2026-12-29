@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dWmrjiGTs5xGN628+xZZw13GEpGBAqqKvPv6RnIyceg=' 'sha256-I+dAT51CBl7lq6k9H/qxuaLqR600MpUmOJDSBo9P43g=' 'sha256-p392D4/opFgM0tAoVzm9lLcV3AejCck2Hb3UynmgWB8=' 'sha256-H5Dnu/fFYIE3AXMiSkM/wkWfJjs0oXSSKLgAAc2Gfhw=' 'sha256-hDr2FrZuADC1WgBCmT8+slSU23Ys5mJl8tkXPIL5isQ=' 'sha256-wg+64d6SDoefKR1ooliQkeBupE/yajTM15lOZ7riG3s=' 'sha256-SbSVzOjfUoKFZJ0YJhbKpkU1vq3CwI70tNuwe+qUzWU='; style-src 'sha256-g2PwEqJf5jsvyrfVlQ2fDFAFtKupZaJRC2owvqqW6OM='; img-src 'self' data:; font-src data:; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fcecd5">
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
@@ -666,6 +669,7 @@ html:has(#song-credits[open]){overflow:hidden}
 
 #island .smiley{display:inline-block;width:1.35em;height:1.35em;vertical-align:-.32em;transform:rotate(-11deg)}
 
+.signature-mask{position:absolute;top:0;pointer-events:none}
 </style>
 </head>
 <body id="top">
@@ -828,7 +832,7 @@ html:has(#song-credits[open]){overflow:hidden}
             <p>There’s an art to pulling a vocal out of a finished mix and keeping the little breath before the first word. A stem splitter can take paid work away from the engineer who knows how to do that. So can the tools I used to build the sound of On Island.</p>
             <p>Give eighth-grade me a stem splitter and I could’ve tried that vocal over the drums from another record before dinner. If it sounded even half as good as it did in my head, I’d have been up until 4 a.m. messing with it.</p>
             <p>Knock down the barricading wall between having a track and hearing it in the space of your dream gig, and suddenly you’ve got a reason to make more music. <strong>In the case of On Island, I think the creative freedom it gives so many people outweighs the long-term risk of engineers losing work to AI stem splitters and pattern stringing technology.</strong></p>
-            <p>I’d love to talk about this, especially if you’re an engineer and you think I’ve got it wrong. Email me at <a href="mailto:judeluchese@ucla.edu">judeluchese@ucla.edu</a> and let’s get on a call.</p>
+            <p>I’d love to talk about this, especially if you’re an engineer and you think I’ve got it wrong. Email me at <a href="mailto:judelucchese@ucla.edu">judelucchese@ucla.edu</a> and let’s get on a call.</p>
             <h3>Meanwhile, back on the dance floor</h3>
             <p>After all that work recreating Ibiza, where would I love to test the lights? At a small club a few blocks from home.</p>
             <p>You know that split second when the lights come up and you spot your friend across the room? You’re both making the exact same face because the DJ just played <em>that</em> record.</p>
@@ -1280,7 +1284,7 @@ html:has(#song-credits[open]){overflow:hidden}
   window.makeSignature = function makeSignature(span) {
     const [width, offset, paths] = labels[span.textContent.trim()];
     const id = 'signature-nib-'+(++serial);
-    const svg = add(document.body,'svg',{width:0,height:0,'aria-hidden':true,style:'position:absolute;top:0;pointer-events:none'});
+    const svg = add(document.body,'svg',{width:0,height:0,'aria-hidden':true,'class':'signature-mask'});
     const mask = add(svg,'mask',{id,maskUnits:'objectBoundingBox',maskContentUnits:'objectBoundingBox',x:-.4,y:-.4,width:1.8,height:1.8});
     // The final d and e extend beyond their advances. Reserve .25em for
     // overhang inside the mask without moving the text or changing the button.
