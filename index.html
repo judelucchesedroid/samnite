@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dWmrjiGTs5xGN628+xZZw13GEpGBAqqKvPv6RnIyceg=' 'sha256-I+dAT51CBl7lq6k9H/qxuaLqR600MpUmOJDSBo9P43g=' 'sha256-p392D4/opFgM0tAoVzm9lLcV3AejCck2Hb3UynmgWB8=' 'sha256-H5Dnu/fFYIE3AXMiSkM/wkWfJjs0oXSSKLgAAc2Gfhw=' 'sha256-hDr2FrZuADC1WgBCmT8+slSU23Ys5mJl8tkXPIL5isQ=' 'sha256-wg+64d6SDoefKR1ooliQkeBupE/yajTM15lOZ7riG3s=' 'sha256-SbSVzOjfUoKFZJ0YJhbKpkU1vq3CwI70tNuwe+qUzWU='; style-src 'sha256-g2PwEqJf5jsvyrfVlQ2fDFAFtKupZaJRC2owvqqW6OM='; img-src 'self' data:; font-src data:; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dWmrjiGTs5xGN628+xZZw13GEpGBAqqKvPv6RnIyceg=' 'sha256-I+dAT51CBl7lq6k9H/qxuaLqR600MpUmOJDSBo9P43g=' 'sha256-p392D4/opFgM0tAoVzm9lLcV3AejCck2Hb3UynmgWB8=' 'sha256-H5Dnu/fFYIE3AXMiSkM/wkWfJjs0oXSSKLgAAc2Gfhw=' 'sha256-PgFmH0HGxvDJk1QdhwqQCaM9IOgCOjIHdf5djNGXFwk=' 'sha256-wg+64d6SDoefKR1ooliQkeBupE/yajTM15lOZ7riG3s=' 'sha256-SbSVzOjfUoKFZJ0YJhbKpkU1vq3CwI70tNuwe+qUzWU='; style-src 'sha256-g2PwEqJf5jsvyrfVlQ2fDFAFtKupZaJRC2owvqqW6OM='; img-src 'self' data:; font-src data:; media-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
 
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -692,7 +692,7 @@ html:has(#song-credits[open]){overflow:hidden}
             <path stroke-width="2.8" d="M5 32Q9 19 17 4M17 39C24 31 35 25 45 18M25 53Q45 49 60 50"/>
             <path stroke-width="1.2" d="M5 34Q9 21 15 11M21 37Q30 28 49 17M28 52Q42 51 56 51"/>
           </svg>
-          <button type="button" class="download" disabled aria-label="On Island for macOS, download paused" title="Downloads are temporarily paused">
+          <button type="button" class="download" disabled aria-label="On Island for macOS, download paused" title="Downloads are paused. Requires Apple silicon and macOS 14 or later.">
             <svg class="finder" viewBox="0 0 28 28" fill="none" aria-hidden="true">
               <path fill="currentColor" d="M2 2h24v24H2z"/>
               <path fill="var(--surface)" fill-opacity=".19" d="M17.3 2C15 6 13.9 10.5 13.5 14.8h4.6c-.4 4.1-.2 8.2.9 11.2h7V2z"/>
@@ -758,9 +758,9 @@ html:has(#song-credits[open]){overflow:hidden}
             <p>Better lighting alone won’t save local nightlife. But if it makes running a venue a little cheaper and being inside one a little more special, that’s a step toward keeping our favorite spots open and a night out with the people we love affordable.</p>
             <div class="going-out">
               <p>And personally, I’d quite like to keep going out.</p>
-              <span class="hour-tally" role="img" aria-label="197 full agent-hours across the project, including the game, research, website and launch." title="197.58 agent-hours across the whole project, including about 127 for the game.">
+              <span class="hour-tally" role="img" aria-label="208 full agent-hours across the project, including the game, research, website and launch." title="Estimated 208.48 agent-hours across the project as of December 28, 2026, including about 128 for the game.">
                 <svg viewBox="0 0 160 50" aria-hidden="true"></svg>
-                <span><b>197</b> agent-hours</span>
+                <span><b>208</b> agent-hours</span>
               </span>
             </div>
             <h3>A small logistical issue</h3>
@@ -875,6 +875,7 @@ html:has(#song-credits[open]){overflow:hidden}
               <div><dt>Lead coding model</dt><dd>Claude Opus 5.6</dd></div>
               <div><dt>Additional coding</dt><dd>GPT-6.3 Astra<br>Claude Sonnet 5.6<br>Claude Haiku 5.5</dd></div>
               <div><dt>Coding tools</dt><dd>Claude Code &amp; Codex</dd></div>
+              <div><dt>Mac requirements</dt><dd>Apple silicon<br>macOS 14 or later</dd></div>
               <div><dt>Game engine</dt><dd>Unreal Engine 5.9</dd></div>
               <div><dt>3D art &amp; animation</dt><dd>Blender</dd></div>
               <div><dt>Claude in Blender</dt><dd><a href="https://github.com/ahujasid/mcp-for-blender">MCP for Blender</a><br>Siddharth Ahuja</dd></div>
@@ -884,7 +885,7 @@ html:has(#song-credits[open]){overflow:hidden}
               <div><dt>Languages</dt><dd>C++ &amp; Python</dd></div>
               <div><dt>Voice processing</dt><dd>ElevenLabs Voice Changer v2</dd></div>
               <div><dt>Voice &amp; opening track</dt><dd>Jude</dd></div>
-              <div><dt>Agentic coding hours</dt><dd id="agent-hours" title="Estimated time across parallel agents building, testing and packaging On Island through December 27, 2026">About 127</dd></div>
+              <div><dt>Agentic coding hours</dt><dd id="agent-hours" title="Estimated time across parallel agents building, testing and packaging On Island as of December 28, 2026">About 128</dd></div>
             </dl>
           </section>
           <section class="cast" id="topline-cast" hidden>
@@ -1503,10 +1504,12 @@ function measurementLoop(ink) {
 function makeHourTally(note) {
   const ink=note.querySelector('svg');
   const svg=tag=>document.createElementNS(ink.namespaceURI,tag);
+  const hours=Number(note.querySelector('b').textContent);
+  ink.setAttribute('viewBox', '0 0 160 '+Math.ceil(12.4*Math.ceil(hours/50)+1));
   let seed=197;
   const wobble=()=>((seed=seed*16807%2147483647)/2147483647-.5);
   let row;
-  for(let i=0;i<197;i++){
+  for(let i=0;i<hours;i++){
     if(i%50===0){
       row=svg('g');
       row.style.setProperty('--delay',Math.floor(i/50)*180+'ms');
