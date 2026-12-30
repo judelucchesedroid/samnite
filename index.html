@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dWmrjiGTs5xGN628+xZZw13GEpGBAqqKvPv6RnIyceg=' 'sha256-I+dAT51CBl7lq6k9H/qxuaLqR600MpUmOJDSBo9P43g=' 'sha256-p392D4/opFgM0tAoVzm9lLcV3AejCck2Hb3UynmgWB8=' 'sha256-H5Dnu/fFYIE3AXMiSkM/wkWfJjs0oXSSKLgAAc2Gfhw=' 'sha256-PgFmH0HGxvDJk1QdhwqQCaM9IOgCOjIHdf5djNGXFwk=' 'sha256-wg+64d6SDoefKR1ooliQkeBupE/yajTM15lOZ7riG3s=' 'sha256-SbSVzOjfUoKFZJ0YJhbKpkU1vq3CwI70tNuwe+qUzWU='; style-src 'sha256-g2PwEqJf5jsvyrfVlQ2fDFAFtKupZaJRC2owvqqW6OM='; img-src 'self' data:; font-src data:; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dWmrjiGTs5xGN628+xZZw13GEpGBAqqKvPv6RnIyceg=' 'sha256-I+dAT51CBl7lq6k9H/qxuaLqR600MpUmOJDSBo9P43g=' 'sha256-p392D4/opFgM0tAoVzm9lLcV3AejCck2Hb3UynmgWB8=' 'sha256-H5Dnu/fFYIE3AXMiSkM/wkWfJjs0oXSSKLgAAc2Gfhw=' 'sha256-PgFmH0HGxvDJk1QdhwqQCaM9IOgCOjIHdf5djNGXFwk=' 'sha256-wg+64d6SDoefKR1ooliQkeBupE/yajTM15lOZ7riG3s=' 'sha256-SbSVzOjfUoKFZJ0YJhbKpkU1vq3CwI70tNuwe+qUzWU='; style-src 'sha256-2NBud4FlOOprGN8hv/ZRnkB68Uyd9xmmB1WAEOncFEg='; img-src 'self' data:; font-src data:; media-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
 
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -171,14 +171,18 @@ h1{
 }
 .download{
   --surface:var(--paper);
-  display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
   width:100%;height:clamp(48px,6.6svh,64px);
   padding:0 clamp(10px,calc((100% - 116px) / 2),12%);gap:4%;border:2px solid currentColor;border-radius:0;
   font:600 clamp(18px,2.45svh,24px)/1 var(--sans);
   letter-spacing:-.035em;
-  opacity:.64;cursor:default;
+  transition:transform .18s,box-shadow .18s,background-color .18s;
 }
 .finder{width:1.23em}
+.arrow{width:1.02em;justify-self:end;transition:transform .2s}
+.download:is(:hover,:focus-visible){transform:translateY(-2px);box-shadow:0 3px 0 currentColor;background:#ffffff38}
+.download:is(:hover,:focus-visible) .arrow{transform:translateY(2px)}
+.download:active{transform:translateY(1px);box-shadow:none}
 
 #fork{
   position:absolute;inset:calc(var(--park) + var(--dock)) 0 auto;
@@ -692,15 +696,18 @@ html:has(#song-credits[open]){overflow:hidden}
             <path stroke-width="2.8" d="M5 32Q9 19 17 4M17 39C24 31 35 25 45 18M25 53Q45 49 60 50"/>
             <path stroke-width="1.2" d="M5 34Q9 21 15 11M21 37Q30 28 49 17M28 52Q42 51 56 51"/>
           </svg>
-          <button type="button" class="download" disabled aria-label="On Island for macOS, download paused" title="Downloads are paused. Requires Apple silicon and macOS 14 or later.">
+          <a class="download" download="On-Island-0.2.9.dmg" href="https://github.com/judelucchesedroid/samnite/releases/download/v0.2.9/On-Island-0.2.9.dmg" aria-label="Download On Island for macOS, Apple silicon" title="On Island 0.2.9 · Apple silicon · macOS 14 or later">
             <svg class="finder" viewBox="0 0 28 28" fill="none" aria-hidden="true">
               <path fill="currentColor" d="M2 2h24v24H2z"/>
               <path fill="var(--surface)" fill-opacity=".19" d="M17.3 2C15 6 13.9 10.5 13.5 14.8h4.6c-.4 4.1-.2 8.2.9 11.2h7V2z"/>
               <path stroke="var(--surface)" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round" d="M17.4 1.4c-2.3 4.4-3.5 8.8-3.9 13.4h4.6c-.4 4.1-.2 8.5 1 11.9M6.3 18.2c4.3 4.2 11.7 4.4 15.9-.2"/>
               <path stroke="var(--surface)" stroke-width="1.95" stroke-linecap="round" d="M8 7.8v3.3m12.5-3.3v3.3"/>
             </svg>
-            <span>Paused</span>
-          </button>
+            <span>macOS</span>
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v12.5m-5-5 5 5 5-5M4 16.5V20h16v-3.5"/>
+            </svg>
+          </a>
         </div>
         <a class="essay-cue" href="#island">
           <span>On Island research essay below</span>
