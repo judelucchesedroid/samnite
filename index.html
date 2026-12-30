@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dWmrjiGTs5xGN628+xZZw13GEpGBAqqKvPv6RnIyceg=' 'sha256-I+dAT51CBl7lq6k9H/qxuaLqR600MpUmOJDSBo9P43g=' 'sha256-p392D4/opFgM0tAoVzm9lLcV3AejCck2Hb3UynmgWB8=' 'sha256-H5Dnu/fFYIE3AXMiSkM/wkWfJjs0oXSSKLgAAc2Gfhw=' 'sha256-4dsiOlrUnVnmmFj6+ibgafJYgpMhSp3UARRaiVaJDwM=' 'sha256-wg+64d6SDoefKR1ooliQkeBupE/yajTM15lOZ7riG3s=' 'sha256-SbSVzOjfUoKFZJ0YJhbKpkU1vq3CwI70tNuwe+qUzWU='; style-src 'sha256-FOTiZiwzRtm7QzhWZRLi8vnBIgtXNYtykEOKj0r3ePc='; img-src 'self' data:; font-src data:; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dWmrjiGTs5xGN628+xZZw13GEpGBAqqKvPv6RnIyceg=' 'sha256-I+dAT51CBl7lq6k9H/qxuaLqR600MpUmOJDSBo9P43g=' 'sha256-p392D4/opFgM0tAoVzm9lLcV3AejCck2Hb3UynmgWB8=' 'sha256-H5Dnu/fFYIE3AXMiSkM/wkWfJjs0oXSSKLgAAc2Gfhw=' 'sha256-4dsiOlrUnVnmmFj6+ibgafJYgpMhSp3UARRaiVaJDwM=' 'sha256-wg+64d6SDoefKR1ooliQkeBupE/yajTM15lOZ7riG3s=' 'sha256-SbSVzOjfUoKFZJ0YJhbKpkU1vq3CwI70tNuwe+qUzWU='; style-src 'sha256-pq4yrXio1lEmzGLAeU81WUHCP2u0RaGuDfPnITxRbHw='; img-src 'self' data:; font-src data:; media-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
 
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -183,6 +183,15 @@ h1{
 .download:is(:hover,:focus-visible){transform:translateY(-2px);box-shadow:0 3px 0 currentColor;background:#ffffff38}
 .download:is(:hover,:focus-visible) .arrow{transform:translateY(2px)}
 .download:active{transform:translateY(1px);box-shadow:none}
+/* A pencil note under the button. Absolute, so the drawing above keeps its place. */
+.source-code{
+  position:absolute;left:50%;top:100%;
+  translate:-50% 0;rotate:-2.5deg;
+  padding:.45em .8em .6em;white-space:nowrap;
+  font:460 clamp(18px,2.5svh,23px)/1 var(--hand);letter-spacing:-.01em;
+  opacity:.4;transition:opacity .2s;
+}
+.source-code:is(:hover,:focus-visible){opacity:.9}
 
 #fork{
   position:absolute;inset:calc(var(--park) + var(--dock)) 0 auto;
@@ -717,6 +726,7 @@ html:has(#song-credits[open]){overflow:hidden}
               <path d="M12 3v12.5m-5-5 5 5 5-5M4 16.5V20h16v-3.5"/>
             </svg>
           </a>
+          <a class="source-code" href="https://github.com/samniteai/on-island" target="_blank" rel="noopener noreferrer" aria-label="On Island source code on GitHub">source code</a>
         </div>
         <a class="essay-cue" href="#island">
           <span>About On Island below</span>
