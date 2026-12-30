@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dWmrjiGTs5xGN628+xZZw13GEpGBAqqKvPv6RnIyceg=' 'sha256-I+dAT51CBl7lq6k9H/qxuaLqR600MpUmOJDSBo9P43g=' 'sha256-p392D4/opFgM0tAoVzm9lLcV3AejCck2Hb3UynmgWB8=' 'sha256-H5Dnu/fFYIE3AXMiSkM/wkWfJjs0oXSSKLgAAc2Gfhw=' 'sha256-PgFmH0HGxvDJk1QdhwqQCaM9IOgCOjIHdf5djNGXFwk=' 'sha256-wg+64d6SDoefKR1ooliQkeBupE/yajTM15lOZ7riG3s=' 'sha256-SbSVzOjfUoKFZJ0YJhbKpkU1vq3CwI70tNuwe+qUzWU='; style-src 'sha256-FOTiZiwzRtm7QzhWZRLi8vnBIgtXNYtykEOKj0r3ePc='; img-src 'self' data:; font-src data:; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dWmrjiGTs5xGN628+xZZw13GEpGBAqqKvPv6RnIyceg=' 'sha256-I+dAT51CBl7lq6k9H/qxuaLqR600MpUmOJDSBo9P43g=' 'sha256-p392D4/opFgM0tAoVzm9lLcV3AejCck2Hb3UynmgWB8=' 'sha256-H5Dnu/fFYIE3AXMiSkM/wkWfJjs0oXSSKLgAAc2Gfhw=' 'sha256-4dsiOlrUnVnmmFj6+ibgafJYgpMhSp3UARRaiVaJDwM=' 'sha256-wg+64d6SDoefKR1ooliQkeBupE/yajTM15lOZ7riG3s=' 'sha256-SbSVzOjfUoKFZJ0YJhbKpkU1vq3CwI70tNuwe+qUzWU='; style-src 'sha256-FOTiZiwzRtm7QzhWZRLi8vnBIgtXNYtykEOKj0r3ePc='; img-src 'self' data:; font-src data:; media-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
 
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -781,7 +781,7 @@ html:has(#song-credits[open]){overflow:hidden}
             <p class="in-ink">Put me in the booth at Pacha, in Ibiza.</p>
             <p><strong>Bring your own music.</strong> On Island doesn’t generate any. Load a track off your computer, put on headphones and walk from the booth to the back of the club. Hear what happens to the kick? You’re standing inside a sound filter.</p>
             <p>I’m tired of people inventing AI artists to collect streaming revenue. I’m just as tired of people hearing “AI” and “music” in the same sentence and tuning out.</p>
-            <p>Play the game, read what I built, and give the research a chance. Stop pretending you’re standing up for musicians if you won’t take the time to understand what these tools can do for them, and especially, their fan.</p>
+            <p>Play the game, read what I built, and give the research a chance. Stop pretending you’re standing up for musicians if you won’t take the time to understand what these tools can do for them, and especially, their fans.</p>
             <h3>The record I wish he’d played</h3>
             <p>I’ve been DJing since eighth grade. By now I’ve perfected the following routine.</p>
             <p><strong>1.</strong> Spend weeks tracking down a record I heard in a set.<br><strong>2.</strong> Buy it.<br><strong>3.</strong> Go right back to listening to the set.</p>
@@ -1691,7 +1691,9 @@ function makeAnnotations(examples, quiet, credits) {
       const onScreen=rect.bottom>0 && rect.top<height;
       const changed=onScreen!==visible;
       visible=onScreen;
-      if(words.top<=height*.5 && rect.bottom>0) reveal();
+      // The opening film should show as soon as you arrive.
+      const reach=example.classList.contains('opener')?.9:.5;
+      if(words.top<=height*reach && rect.bottom>0) reveal();
       if(marked && !example.matches(':focus-visible, :has(:focus-visible)') &&
         (Math.max(words.bottom,rect.bottom)<0 || Math.min(words.top,rect.top)>height)) hide();
       if(changed) sync();
