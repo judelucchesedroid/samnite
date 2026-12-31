@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dWmrjiGTs5xGN628+xZZw13GEpGBAqqKvPv6RnIyceg=' 'sha256-I+dAT51CBl7lq6k9H/qxuaLqR600MpUmOJDSBo9P43g=' 'sha256-p392D4/opFgM0tAoVzm9lLcV3AejCck2Hb3UynmgWB8=' 'sha256-H5Dnu/fFYIE3AXMiSkM/wkWfJjs0oXSSKLgAAc2Gfhw=' 'sha256-4dsiOlrUnVnmmFj6+ibgafJYgpMhSp3UARRaiVaJDwM=' 'sha256-wg+64d6SDoefKR1ooliQkeBupE/yajTM15lOZ7riG3s=' 'sha256-SbSVzOjfUoKFZJ0YJhbKpkU1vq3CwI70tNuwe+qUzWU='; style-src 'sha256-3EXSPPc53q3D/E6BwEXbeFlrD57JpJOHmN+HtNq/Fgo='; img-src 'self' data:; font-src data:; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dWmrjiGTs5xGN628+xZZw13GEpGBAqqKvPv6RnIyceg=' 'sha256-I+dAT51CBl7lq6k9H/qxuaLqR600MpUmOJDSBo9P43g=' 'sha256-p392D4/opFgM0tAoVzm9lLcV3AejCck2Hb3UynmgWB8=' 'sha256-H5Dnu/fFYIE3AXMiSkM/wkWfJjs0oXSSKLgAAc2Gfhw=' 'sha256-4dsiOlrUnVnmmFj6+ibgafJYgpMhSp3UARRaiVaJDwM=' 'sha256-wg+64d6SDoefKR1ooliQkeBupE/yajTM15lOZ7riG3s=' 'sha256-SbSVzOjfUoKFZJ0YJhbKpkU1vq3CwI70tNuwe+qUzWU='; style-src 'sha256-Fg5GKwmhaojdt/0immhRv/6xTu6L0a13S9o0jL/5iTc='; img-src 'self' data:; font-src data:; media-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
 
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -128,17 +128,20 @@ button{color:inherit;font:inherit;border:0;background:none;padding:0;cursor:poin
 .social img{width:clamp(23px,3.45svh,32px);height:auto;transition:transform .2s}
 .social-x img{transform:rotate(-4deg)}
 .social-ig img{transform:rotate(3deg)}
-/* SoundCloud hangs under X and TikTok under Instagram, without moving the row or the drawing below it. */
+/* SoundCloud hangs under X, LinkedIn under the S and TikTok under Instagram, without moving the row or the drawing below it. */
 .social-sc,.social-tt{position:absolute;top:calc(50% + 22px)}
 .social-sc{left:0}
 .social-tt{right:0}
 .social-sc img{width:clamp(29px,4.2svh,39px);transform:rotate(-2deg)}
 .social-tt img{transform:rotate(3deg)}
+.social-li{position:absolute;left:50%;top:100%;translate:-50% -4px}
+.social-li img{transform:rotate(-2deg)}
 @media(max-height:520px){
   /* No room for a second row on a sideways phone, so they stand at the ends of the first. */
   .social-sc,.social-tt{top:50%;translate:0 -50%}
   .social-sc{left:auto;right:calc(100% + clamp(10px,1.75svh,21px))}
   .social-tt{right:auto;left:calc(100% + clamp(10px,1.75svh,21px))}
+  .social-li{left:calc(100% + 44px + 2 * clamp(10px,1.75svh,21px));top:50%;translate:0 -50%}
 }
 .social:is(:hover,:focus-visible) img{transform:translateY(-2px) rotate(-7deg) scale(1.08)}
 .social:is(.social-ig,.social-tt):is(:hover,:focus-visible) img{transform:translateY(-2px) rotate(7deg) scale(1.08)}
@@ -723,6 +726,9 @@ html:has(#song-credits[open]){overflow:hidden}
           </a>
           <a class="social social-tt" href="https://www.tiktok.com/@samniteai" target="_blank" rel="noopener noreferrer" aria-label="Samnite on TikTok">
             <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSIKICAgICBzdHJva2U9IiMwOTA4MDUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgPHBhdGggc3Ryb2tlLXdpZHRoPSIzLjgiIGQ9Ik0zNCA3UTM5IDYuNCA0My40IDYuOEM0NC4yIDEzLjYgNDkuNCAxOC44IDU3IDE5LjZMNTYuNyAyOC44QzUxLjYgMjguNyA0Ny40IDI3IDQzLjggMjQuMkM0NCAzMCA0NCAzNS42IDQzLjUgNDEuNEM0Mi44IDUxLjYgMzUuNiA1OCAyNiA1Ny42QzE2IDU3LjIgOC44IDUwIDkuMiA0MC42QzkuNiAzMSAxNy44IDI0IDI4LjIgMjQuOUwyOCAzNC4yQzIyLjYgMzMgMTguNCAzNi4yIDE4LjUgNDAuOUMxOC42IDQ1LjQgMjIgNDguNSAyNi40IDQ4LjRDMzEgNDguMyAzMy45IDQ1IDMzLjkgNDAuMkMzMy42IDI5IDMzLjcgMTggMzQgNS42Ii8+CiAgPHBhdGggc3Ryb2tlLXdpZHRoPSIxLjEiIGQ9Ik0zNS42IDVMNDUgNS4yQzQ2IDEyIDUxIDE3LjQgNTguNiAxOC4yTDU4LjQgMjhNNDUuNCAyNy40TDQ1LjIgNDFDNDQuNiA1MCAzOS40IDU3LjQgMzAgNTlNNy42IDQzUTYuNiAyOS42IDE4LjQgMjQuNk0yMCA0Ny40UTI1IDUxLjYgMzEuNiA0Ny42TTMyLjQgOUwzMiAzOCIvPgogIDxwYXRoIHN0cm9rZS13aWR0aD0iLjgiIG9wYWNpdHk9Ii43IiBkPSJNMzYgOS42TDM1LjggMzlNNDEuNCA5UTQyLjQgMTYuNiA0NyAyME0xMiA0N1ExNSA1NC42IDI1IDU1LjZNNDEuOCAzMEw0MS42IDQyTTUzIDI2LjhMNTUgMjEuNE0xMiAzNlExNSAyOC42IDI1LjYgMjciLz4KPC9zdmc+Cg==" width="64" height="64" alt="">
+          </a>
+          <a class="social social-li" href="https://www.linkedin.com/company/samnite-ai/" target="_blank" rel="noopener noreferrer" aria-label="Samnite on LinkedIn">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSIKICAgICBzdHJva2U9IiMwOTA4MDUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgPHBhdGggc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMjggNkMxNCA1LjQgNyA4IDYuNCAyMFE1LjQgMzIgNi4yIDQzQzYuOCA1NCAxMiA1OCAyNCA1Ny44TDQyIDU3LjRDNTQgNTcgNTggNTIgNTcuOCA0MUw1Ny4yIDIxQzU2LjggOSA1MSA1LjggMzkgNi4yTDI2IDYuMiIvPgogIDxwYXRoIHN0cm9rZS13aWR0aD0iNSIgZD0iTTIwLjQgMjguNFExOS44IDM3IDIwLjUgNDYuNE0zMSAyOC4yUTMwLjQgMzcgMzEuMSA0Ni40TTMxLjIgMzUuNEMzMi40IDMwIDM2LjQgMjcuNiA0MC4yIDI4LjJDNDQuNCAyOC44IDQ1LjggMzIgNDUuNyAzNi42TDQ1LjQgNDYuNCIvPgogIDxwYXRoIGZpbGw9IiMwOTA4MDUiIHN0cm9rZS13aWR0aD0iMS42IiBkPSJNMjAuNiAxNS40QzE2LjQgMTUuMiAxNi4yIDIxLjggMjAuNCAyMkMyNC44IDIyLjIgMjUgMTUuNiAyMC42IDE1LjRaIi8+CiAgPHBhdGggc3Ryb2tlLXdpZHRoPSIxLjEiIGQ9Ik04IDQyUTUgMjAgOS42IDEzLjZNMjUgNC40QzEwLjYgNC40IDQuNiAxMCA0LjggMjdMNSA0NE05IDUyUTEzIDU5LjYgMjcgNTkuMkw0NSA1OC40TTU4LjYgMzhRNjAuNiA1MiA0OSA1Ni4yTTU2IDEzUTUxLjYgNC42IDM2IDQuOE0xNy42IDI5LjZMMTcuOCA0NU0zNCA0Ny44TDMzLjggMzdNNDguMiA0Nkw0OC40IDM1LjRRNDggMjggNDIgMjYuNCIvPgogIDxwYXRoIHN0cm9rZS13aWR0aD0iLjgiIG9wYWNpdHk9Ii43IiBkPSJNOCA0M0w3LjYgMjVNMTEgMTFRMTYgNi40IDI5IDcuNk01NS44IDIwTDU2IDM2TTIyLjYgMzBMMjIuOCA0NU00MyA0NUw0My4yIDM2Ii8+Cjwvc3ZnPgo=" width="64" height="64" alt="">
           </a>
         </header>
         <div class="package">
